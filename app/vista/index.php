@@ -1,3 +1,9 @@
+<?php
+// Incluye la conexión a la base de datos subiendo dos niveles desde app/vistas/
+require_once __DIR__ . '/../../config/conexion.php';
+?>
+
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -24,9 +30,10 @@
         <li class="nav-item"><a class="nav-link" href="#casos-de-uso">Casos de uso</a></li>
       </ul>
       <div class="d-flex gap-2">
-        <button class="btn btn-outline-secondary" data-open-login>Ingresar</button>
-        <button class="btn btn-primary" data-open-login>Registrar</button>
+        <a href="login.php" class="btn btn-outline-secondary">Ingresar</a>
+        <a href="registro.php" class="btn btn-primary">Registrar</a>
       </div>
+
     </div>
   </div>
 </header>

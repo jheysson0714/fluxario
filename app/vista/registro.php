@@ -1,56 +1,79 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLUXARIO - Registro</title>
-    <!-- Cargamos Bootstrap 5 para mantener el diseño minimalista -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/fluxario/">
+  <title>FLUXARIO — Registro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/fluxario-theme.css" rel="stylesheet">
 </head>
-<body class="bg-light d-flex align-items-center justify-content-center vh-100">
+<body class="bg-body-tertiary d-flex flex-column min-vh-100">
 
-    <!-- Tarjeta centrada con sombra suave -->
-    <div class="card shadow-sm p-4" style="max-width: 420px; width: 100%;">
-        <div class="text-center mb-4">
-            <h3 class="fw-bold">Crear cuenta</h3>
-            <p class="text-muted small">Regístrate en FLUXARIO</p>
-        </div>
-
-        <!-- El atributo action envía los datos al controlador correspondiente -->
-        <!-- El método POST envía la información oculta en la petición (seguro para contraseñas) -->
-        <form action="../controladores/RegistroControlador.php" method="POST">
-            
-            <div class="mb-3">
-                <label for="nombre" class="form-label">Nombre completo</label>
-                <!-- El atributo 'name' es la clave con la que PHP recibirá este dato en $_POST['nombre'] -->
-                <input type="text" class="form-control" id="nombre" name="nombre" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="documento" class="form-label">Número de documento</label>
-                <input type="text" class="form-control" id="documento" name="documento" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="correo" class="form-label">Correo electrónico</label>
-                <input type="email" class="form-control" id="correo" name="correo" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="clave" class="form-label">Contraseña</label>
-                <input type="password" class="form-control" id="clave" name="contrasena" required>
-            </div>
-
-            <!-- Botón de envío que dispara el formulario -->
-            <button type="submit" class="btn btn-dark w-100">Registrarme</button>
-        </form>
-
-        <!-- Enlace de navegación para volver al login si ya tiene cuenta -->
-        <div class="text-center mt-3">
-            <span class="small text-muted">¿Ya tienes cuenta?</span>
-            <a href="login.php" class="small text-decoration-none">Ingresar</a>
-        </div>
+  <header class="navbar bg-body border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.php">
+        <img src="img/Logo de carrito con crecimiento y analítica-2.png" alt="Logo FLUXARIO" class="flx-logo-img">
+        <span>Fluxario</span>
+      </a>
+      <a href="index.php" class="btn btn-outline-secondary btn-sm">Volver al inicio</a>
     </div>
+  </header>
+
+  <main class="container my-auto py-4">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+        <div class="card shadow-sm p-4">
+          <div class="text-center mb-3">
+            <img src="img/Logo de carrito con crecimiento y analítica-2.png" alt="Logo FLUXARIO" class="flx-logo-login mb-2">
+            <h3 class="h4 fw-bold mb-1">Crear cuenta</h3>
+            <p class="text-body-secondary small mb-0">Regístrate como empleado en FLUXARIO</p>
+          </div>
+
+          <?php if (isset($_GET['error'])): ?>
+            <div class="alert alert-danger py-2 small">
+              No se pudo registrar. Verifica que el documento o correo no estén repetidos.
+            </div>
+          <?php endif; ?>
+
+          <form action="app/controladores/registrocontrolador.php" method="POST" class="d-grid gap-3">
+            <div>
+              <label for="nombre" class="form-label small fw-semibold">Nombre completo</label>
+              <input type="text" class="form-control" id="nombre" name="nombre" required>
+            </div>
+            <div class="row g-2">
+              <div class="col-md-6">
+                <label for="documento" class="form-label small fw-semibold">Documento</label>
+                <input type="number" class="form-control" id="documento" name="documento" required>
+              </div>
+              <div class="col-md-6">
+                <label for="telefono" class="form-label small fw-semibold">Teléfono</label>
+                <input type="text" class="form-control" id="telefono" name="telefono" required>
+              </div>
+            </div>
+            <div>
+              <label for="direccion" class="form-label small fw-semibold">Dirección</label>
+              <input type="text" class="form-control" id="direccion" name="direccion" required>
+            </div>
+            <div>
+              <label for="correo" class="form-label small fw-semibold">Correo electrónico</label>
+              <input type="email" class="form-control" id="correo" name="correo" required>
+            </div>
+            <div>
+              <label for="clave" class="form-label small fw-semibold">Contraseña</label>
+              <input type="password" class="form-control" id="clave" name="contrasena" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Registrarme</button>
+          </form>
+
+          <div class="text-center mt-3">
+            <span class="small text-body-secondary">¿Ya tienes cuenta?</span>
+            <a href="app/vista/login.php" class="small text-decoration-none fw-semibold">Ingresar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
 
 </body>
 </html>

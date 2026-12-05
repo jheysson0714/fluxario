@@ -6,14 +6,13 @@
   <base href="/">
   <title>FLUXARIO — Registro</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/fluxario-theme.css" rel="stylesheet">
 </head>
 <body class="bg-body-tertiary d-flex flex-column min-vh-100">
 
   <header class="navbar bg-body border-bottom">
     <div class="container">
       <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.php">
-        <img src="img/logo-fluxario.png" alt="Logo FLUXARIO" class="flx-logo-img">
+        <img src="img/logo-fluxario.png" alt="Logo FLUXARIO" height="40" class="d-inline-block">
         <span>Fluxario</span>
       </a>
       <a href="index.php" class="btn btn-outline-secondary btn-sm">Volver al inicio</a>
@@ -25,7 +24,7 @@
       <div class="col-12 col-sm-10 col-md-7 col-lg-5">
         <div class="card shadow-sm p-4">
           <div class="text-center mb-3">
-            <img src="img/logo-fluxario.png" alt="Logo FLUXARIO" class="flx-logo-login mb-2">
+            <img src="img/logo-fluxario.png" alt="Logo FLUXARIO" height="76" class="mb-2">
             <h3 class="h4 fw-bold mb-1">Crear cuenta</h3>
             <p class="text-body-secondary small mb-0">Regístrate como empleado en FLUXARIO</p>
           </div>

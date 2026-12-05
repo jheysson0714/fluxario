@@ -36,7 +36,7 @@ require_once __DIR__ . '/includes/layout_top.php';
     <a href="app/vista/ventas.php" class="btn btn-primary btn-sm">+ Registrar venta</a>
     <a href="app/vista/compras.php" class="btn btn-outline-secondary btn-sm">+ Registrar compra</a>
     <?php if ($esAdmin): ?>
-      <a href="app/vista/usuarios.php" class="btn btn-warning btn-sm">Gestionar usuarios</a>
+      <a href="app/vista/usuarios.php" class="btn btn-success btn-sm">Gestionar usuarios</a>
     <?php endif; ?>
   </div>
 </div>

@@ -12,7 +12,6 @@ require_once __DIR__ . '/../../config/conexion.php';
   <base href="/">
   <title>Fluxario — Software de inventario para mipymes</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/fluxario-theme.css" rel="stylesheet">
   
 </head>
 <body class="bg-body">
@@ -20,7 +19,7 @@ require_once __DIR__ . '/../../config/conexion.php';
 <header class="navbar navbar-expand-lg bg-body border-bottom sticky-top">
   <div class="container">
     <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
-      <img src="img/logo-fluxario.png" alt="FLUXARIO" class="flx-logo-img">
+      <img src="img/logo-fluxario.png" alt="FLUXARIO" height="40" class="d-inline-block">
       <span>Fluxario</span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav" aria-controls="landingNav" aria-expanded="false" aria-label="Alternar navegación">
@@ -47,7 +46,7 @@ require_once __DIR__ . '/../../config/conexion.php';
     <div class="container py-lg-4">
       <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-6">
-          <span class="badge text-bg-warning mb-3">Software para mipymes en Bogotá</span>
+          <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle mb-3">Software para mipymes en Bogotá</span>
           <h1 class="display-5 fw-bold mb-3">El inventario de tu negocio, en un solo lugar</h1>
           <p class="lead text-body-secondary mb-4">Fluxario reúne productos, compras, ventas y reportes en una sola plataforma pensada para mipymes de Bogotá.</p>
           <div class="d-flex flex-wrap gap-2">
@@ -57,11 +56,11 @@ require_once __DIR__ . '/../../config/conexion.php';
         </div>
         <div class="col-lg-6">
           <div class="card shadow-sm border">
-            <div class="card-header bg-body-secondary d-flex align-items-center gap-2 py-2">
+            <div class="card-header bg-dark d-flex align-items-center gap-2 py-2">
               <span class="badge rounded-pill text-bg-danger p-1"> </span>
               <span class="badge rounded-pill text-bg-warning p-1"> </span>
               <span class="badge rounded-pill text-bg-success p-1"> </span>
-              <small class="text-body-secondary ms-2">Panel en vivo — Fluxario</small>
+              <small class="text-white-50 ms-2">Panel en vivo — Fluxario</small>
             </div>
             <div class="card-body">
               <div class="row g-2 text-center mb-3">
@@ -264,12 +263,12 @@ require_once __DIR__ . '/../../config/conexion.php';
     <div class="container py-2">
       <h2 class="fw-bold mb-2">Empieza a controlar tu inventario hoy</h2>
       <p class="text-white-50 mb-4">Sin hojas de cálculo, sin sorpresas de stock.</p>
-      <button class="btn btn-warning btn-lg fw-semibold" onclick="window.location.href='app/vista/login.php'">Probar Fluxario</button>
+      <button class="btn btn-success btn-lg fw-semibold" onclick="window.location.href='app/vista/login.php'">Probar Fluxario</button>
     </div>
   </section>
 </main>
 
-<footer class="py-5 bg-body-tertiary border-top">
+<footer class="py-5 bg-dark text-body border-top" data-bs-theme="dark">
   <div class="container">
     <div class="row g-4 mb-4">
       <div class="col-md-4">

@@ -13,15 +13,14 @@ $logoUrl   = 'img/logo-fluxario.png';
   <base href="/">
   <title><?= htmlspecialchars($tituloPagina ?? 'Fluxario') ?> — Fluxario</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/fluxario-theme.css" rel="stylesheet">
 </head>
 <body class="bg-body-tertiary">
 
 <div class="d-flex min-vh-100">
   <!-- Sidebar Desktop -->
-  <aside class="d-none d-lg-flex flex-column flex-shrink-0 p-3 bg-body border-end" style="width: 260px;">
+  <aside class="d-none d-lg-flex flex-column flex-shrink-0 p-3 bg-dark text-body border-end" data-bs-theme="dark" style="width: 260px;">
     <a href="index.php" class="d-flex align-items-center gap-2 mb-3 text-decoration-none text-body fw-bold fs-4">
-      <img src="<?= $logoUrl ?>" alt="Logo FLUXARIO" class="flx-logo-img">
+      <img src="<?= $logoUrl ?>" alt="Logo FLUXARIO" height="40" class="d-inline-block">
       <span>Fluxario</span>
     </a>
 
@@ -64,13 +63,13 @@ $logoUrl   = 'img/logo-fluxario.png';
   </aside>
 
   <!-- Offcanvas Sidebar Mobile -->
-  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+  <div class="offcanvas offcanvas-start bg-dark text-body" data-bs-theme="dark" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
     <div class="offcanvas-header border-bottom">
       <a href="index.php" class="d-flex align-items-center gap-2 text-decoration-none text-body fw-bold fs-4" id="mobileSidebarLabel">
-        <img src="<?= $logoUrl ?>" alt="Logo FLUXARIO" class="flx-logo-img">
+        <img src="<?= $logoUrl ?>" alt="Logo FLUXARIO" height="40" class="d-inline-block">
         <span>Fluxario</span>
       </a>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column">
       <nav class="nav nav-pills flex-column gap-1 mb-auto">

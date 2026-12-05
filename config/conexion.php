@@ -10,7 +10,7 @@ $user    = $_ENV['DB_USER'];      // Usuario de MySQL
 $pass    = $_ENV['DB_PASS'];      // Contraseña de MySQL
 $charset = $_ENV['DB_CHARSET'];   // Juego de caracteres (utf8mb4)
 
-// Arma la cadena de conexión (DSN) que necesita PDO
+// Arma la cadena de conexión (DSN) que necesita PDO (PHP Data Objects)
 $dsn = "mysql:host=$host;port=$port;dbname=$db;charset=$charset";
 
 // Opciones de PDO

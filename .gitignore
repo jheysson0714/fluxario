@@ -1,2 +1,43 @@
-# Credenciales reales de Google OAuth (nunca subirlas al repositorio público)
-config/google.php
+# =====================================================================
+# .gitignore de Fluxario: archivos que Git NUNCA debe subir al repositorio
+# =====================================================================
+
+# --- Secretos y configuración local ---
+# Contiene la contraseña de MySQL y el secreto de Google. Cada máquina tiene el suyo.
+.env
+# Variantes del .env que algunos usan para otros ambientes (pruebas, producción)
+.env.*
+# ...excepto la plantilla, que SÍ se sube porque no tiene datos reales
+!.env.example
+
+# --- Dependencias de Composer ---
+# Se recrean con "composer install" a partir de composer.json y composer.lock
+/vendor/
+# Composer descargado manualmente (si alguien no lo tiene instalado globalmente)
+composer.phar
+
+# --- Archivos del sistema operativo ---
+# macOS (Finder)
+.DS_Store
+._*
+# Windows (Explorador)
+Thumbs.db
+desktop.ini
+
+# --- Editores e IDEs ---
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Registros y temporales ---
+*.log
+/tmp/
+/cache/
+
+# --- Copias de seguridad y volcados de la base de datos ---
+# El esquema oficial es BD-fluxario/FINAL.sql (ese SÍ se sube);
+# los respaldos con datos reales de clientes y usuarios NO deben quedar públicos
+*.bak
+*.dump
+/backups/

@@ -64,7 +64,7 @@ if (isset($_SESSION['id_usuario'])) {
                     // Google indica que el correo de esa cuenta no está verificado
                     echo 'Tu correo de Google no está verificado.';
                   } elseif ($_GET['error'] === 'google_config') {
-                    // Falta el archivo config/google.php o aún tiene los valores de ejemplo
+                    // Faltan GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET o GOOGLE_REDIRECT_URI en el archivo .env
                     echo 'El inicio de sesión con Google aún no está configurado.';
                   } elseif ($_GET['error'] === 'google') {
                     // Cualquier otra falla en la comunicación con Google

@@ -18,22 +18,11 @@ require_once __DIR__ . '/../../config/conexion.php';
 // Carga el modelo de usuarios, que tiene las consultas a la tabla usuario
 require_once __DIR__ . '/../modelos/UsuarioModelo.php';
 
-// Ruta del archivo con las credenciales de Google (no se sube a GitHub)
-$rutaConfig = __DIR__ . '/../../config/google.php';
+// Lee la configuración de Google; config/google.php toma los valores del archivo .env
+$cfg = require __DIR__ . '/../../config/google.php';
 
-// Si el archivo de credenciales no existe, no podemos hablar con Google
-if (!file_exists($rutaConfig)) {
-    // Regresa al login mostrando que falta configurar Google
-    header('Location: /app/vista/login.php?error=google_config');
-    // Detiene el script para que no siga ejecutándose
-    exit;
-}
-
-// Lee el archivo de configuración; devuelve el arreglo con client_id, client_secret y redirect_uri
-$cfg = require $rutaConfig;
-
-// Si todavía tiene los valores de ejemplo, las credenciales no se han configurado
-if (str_starts_with($cfg['client_id'], 'TU_CLIENT_ID')) {
+// Si falta alguno de los tres datos en el .env, el inicio con Google no está configurado en esta máquina
+if ($cfg['client_id'] === '' || $cfg['client_secret'] === '' || $cfg['redirect_uri'] === '') {
     // Regresa al login avisando que falta poner las credenciales reales
     header('Location: /app/vista/login.php?error=google_config');
     // Detiene el script

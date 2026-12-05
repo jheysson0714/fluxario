@@ -1,0 +1,17 @@
+# Verifica que el módulo de reescritura (mod_rewrite) esté activo en el servidor Apache
+<IfModule mod_rewrite.c>
+
+    # Enciende el motor que permite interceptar y modificar las URLs
+    RewriteEngine On
+
+    # Comprueba que la ruta solicitada NO corresponda a un archivo real (como CSS, JS o imágenes)
+    RewriteCond %{REQUEST_FILENAME} !-f
+
+    # Comprueba que la ruta solicitada NO corresponda a una carpeta real del proyecto
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Envía cualquier otra ruta hacia index.php guardándola en $_GET['url'] (QSA conserva parámetros extra y L detiene otras reglas)
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+# Cierra el bloque de validación del módulo mod_rewrite
+</IfModule>

@@ -85,7 +85,7 @@ require_once __DIR__ . '/includes/layout_top.php';
           <?php foreach ($usuarios as $u): ?>
             <tr>
               <td class="fw-semibold"><?= htmlspecialchars($u['nombre']) ?></td>
-              <td><?= htmlspecialchars($u['num_documento']) ?></td>
+              <td><?= htmlspecialchars((string) ($u['num_documento'] ?? '—')) ?></td> <!-- '—' si no tiene documento (registrado con Google) -->
               <td><?= htmlspecialchars($u['correo']) ?></td>
               <td>
                 <span class="badge <?= $u['rol'] === 'Administrador' ? 'text-bg-primary' : 'text-bg-secondary' ?>">
@@ -134,11 +134,11 @@ require_once __DIR__ . '/includes/layout_top.php';
           <div class="row g-2">
             <div class="col-6">
               <label class="form-label small">Documento</label>
-              <input name="num_documento" type="number" value="<?= htmlspecialchars($u['num_documento']) ?>" required class="form-control">
+              <input name="num_documento" type="number" value="<?= htmlspecialchars((string) ($u['num_documento'] ?? '')) ?>" required class="form-control">
             </div>
             <div class="col-6">
               <label class="form-label small">Teléfono</label>
-              <input name="telefono" value="<?= htmlspecialchars($u['telefono']) ?>" class="form-control">
+              <input name="telefono" value="<?= htmlspecialchars($u['telefono'] ?? '') ?>" class="form-control">
             </div>
           </div>
           <div>
@@ -147,7 +147,7 @@ require_once __DIR__ . '/includes/layout_top.php';
           </div>
           <div>
             <label class="form-label small">Dirección</label>
-            <input name="direccion" value="<?= htmlspecialchars($u['direccion']) ?>" class="form-control">
+            <input name="direccion" value="<?= htmlspecialchars($u['direccion'] ?? '') ?>" class="form-control">
           </div>
           <div class="row g-2">
             <div class="col-6">

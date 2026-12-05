@@ -29,6 +29,15 @@ if ((int) $usuario['estado'] !== 1) {
     exit;
 }
 
+// Si el usuario no tiene contraseña (contrasena = NULL), se registró solo con Google:
+// no puede entrar con este formulario, debe usar el botón "Continuar con Google"
+if ($usuario['contrasena'] === null) {
+    // Vuelve al login con un mensaje que le indica usar Google
+    header('Location: /app/vista/login.php?error=usa_google');
+    // Detiene el script
+    exit;
+}
+
 $claveValida = password_verify($contrasena, $usuario['contrasena'])
             || hash_equals((string) $usuario['contrasena'], $contrasena);
 

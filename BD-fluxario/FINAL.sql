@@ -4,12 +4,13 @@ USE fluxario;
 
 CREATE TABLE usuario (
     id_usuario        SMALLINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    num_documento     INT UNSIGNED NOT NULL UNIQUE,
+    num_documento     INT UNSIGNED NULL UNIQUE,          -- NULL permitido: quien se registra con Google no lo trae
     nombre            VARCHAR(255) NOT NULL,
-    telefono          VARCHAR(20) NOT NULL,
+    telefono          VARCHAR(20) NULL,                  -- NULL permitido: Google no entrega teléfono
     correo            VARCHAR(255) NOT NULL UNIQUE,
-    direccion         VARCHAR(255) NOT NULL,
-    contrasena        VARCHAR(255) BINARY NOT NULL,
+    google_id         VARCHAR(255) NULL UNIQUE,          -- Identificador único ("sub") de la cuenta de Google
+    direccion         VARCHAR(255) NULL,                 -- NULL permitido: Google no entrega dirección
+    contrasena        VARCHAR(255) BINARY NULL,          -- NULL cuando el usuario solo entra con Google
     rol               ENUM('Administrador', 'Empleado') NOT NULL,
     estado            BOOLEAN NOT NULL DEFAULT TRUE,
     id_administrador  SMALLINT UNSIGNED NULL,

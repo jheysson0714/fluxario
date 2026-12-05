@@ -71,6 +71,43 @@ class UsuarioModelo {
         return $this->pdo->prepare($sql)->execute($params);
     }
 
+    /* ===================== Inicio de sesión con Google ===================== */
+
+    // Busca un usuario por el ID único que Google asigna a cada cuenta ("sub")
+    public function buscarPorGoogleId(string $googleId): ?array {
+        // Prepara la consulta con un parámetro para evitar inyección SQL
+        $stmt = $this->pdo->prepare("SELECT * FROM usuario WHERE google_id = :gid LIMIT 1");
+        // Ejecuta la consulta reemplazando :gid por el ID de Google
+        $stmt->execute([':gid' => $googleId]);
+        // Toma la primera fila encontrada (o false si no hay ninguna)
+        $fila = $stmt->fetch();
+        // Devuelve el usuario como arreglo, o null si no existe
+        return $fila ?: null;
+    }
+
+    // Registra un usuario nuevo que entró por primera vez con Google
+    public function crearDesdeGoogle(string $googleId, string $correo, string $nombre): bool {
+        // Inserta solo los datos que da Google; documento, teléfono, dirección y contraseña quedan en NULL
+        $sql = "INSERT INTO usuario (google_id, nombre, correo, rol, estado)
+                VALUES (:gid, :nombre, :correo, 'Empleado', 1)";
+        // Prepara la consulta
+        $stmt = $this->pdo->prepare($sql);
+        // Ejecuta la inserción con los valores reales; devuelve true si se guardó
+        return $stmt->execute([
+            ':gid'    => $googleId,   // ID único de la cuenta de Google
+            ':nombre' => $nombre,     // Nombre que muestra Google
+            ':correo' => $correo,     // Correo verificado por Google
+        ]);
+    }
+
+    // Vincula una cuenta de Google a un usuario que ya existía (registrado antes con contraseña)
+    public function vincularGoogle(int $idUsuario, string $googleId): bool {
+        // Prepara la actualización del campo google_id de ese usuario
+        $stmt = $this->pdo->prepare("UPDATE usuario SET google_id = :gid WHERE id_usuario = :id");
+        // Ejecuta la actualización; devuelve true si se guardó
+        return $stmt->execute([':gid' => $googleId, ':id' => $idUsuario]);
+    }
+
     public function eliminar(int $id): bool {
         $stmt = $this->pdo->prepare("UPDATE usuario SET estado = 0 WHERE id_usuario = :id");
         return $stmt->execute([':id' => $id]);

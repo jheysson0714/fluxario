@@ -54,6 +54,21 @@ if (isset($_SESSION['id_usuario'])) {
                     echo 'Correo o contraseña incorrectos.';
                   } elseif ($_GET['error'] === 'inactivo') {
                     echo 'Tu usuario se encuentra inactivo.';
+                  } elseif ($_GET['error'] === 'usa_google') {
+                    // El usuario se registró con Google y no tiene contraseña en el sistema
+                    echo 'Esta cuenta se creó con Google. Usa el botón "Continuar con Google".';
+                  } elseif ($_GET['error'] === 'google_cancelado') {
+                    // El usuario pulsó "Cancelar" en la pantalla de Google
+                    echo 'Cancelaste el inicio de sesión con Google.';
+                  } elseif ($_GET['error'] === 'google_no_verificado') {
+                    // Google indica que el correo de esa cuenta no está verificado
+                    echo 'Tu correo de Google no está verificado.';
+                  } elseif ($_GET['error'] === 'google_config') {
+                    // Falta el archivo config/google.php o aún tiene los valores de ejemplo
+                    echo 'El inicio de sesión con Google aún no está configurado.';
+                  } elseif ($_GET['error'] === 'google') {
+                    // Cualquier otra falla en la comunicación con Google
+                    echo 'No se pudo iniciar sesión con Google. Inténtalo de nuevo.';
                   } else {
                     echo 'Por favor, completa todos los campos.';
                   }
@@ -78,6 +93,18 @@ if (isset($_SESSION['id_usuario'])) {
                 </button>
               </div>
             </form>
+
+            <!-- Separador visual entre el login con contraseña y el login con Google -->
+            <div class="d-flex align-items-center my-3">
+              <hr class="flex-grow-1">                                   <!-- Línea izquierda -->
+              <span class="px-2 small text-body-secondary">o</span>      <!-- Texto "o" en el centro -->
+              <hr class="flex-grow-1">                                   <!-- Línea derecha -->
+            </div>
+
+            <!-- Botón que inicia el proceso con Google: lleva al controlador, que redirige a la página de Google -->
+            <a href="app/controladores/GoogleControlador.php" class="btn btn-outline-secondary w-100 fw-semibold">
+              Continuar con Google
+            </a>
 
             <div class="text-center mt-3">
               <span class="small text-body-secondary">¿No tienes cuenta?</span>

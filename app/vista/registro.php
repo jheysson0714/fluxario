@@ -66,6 +66,18 @@
             <button type="submit" class="btn btn-primary w-100">Registrarme</button>
           </form>
 
+          <!-- Separador visual entre el registro con formulario y el registro con Google -->
+          <div class="d-flex align-items-center my-3">
+            <hr class="flex-grow-1">                                   <!-- Línea izquierda -->
+            <span class="px-2 small text-body-secondary">o</span>      <!-- Texto "o" en el centro -->
+            <hr class="flex-grow-1">                                   <!-- Línea derecha -->
+          </div>
+
+          <!-- Registro con Google: el mismo controlador crea la cuenta si el correo aún no existe -->
+          <a href="app/controladores/GoogleControlador.php" class="btn btn-outline-secondary w-100 fw-semibold">
+            Registrarme con Google
+          </a>
+
           <div class="text-center mt-3">
             <span class="small text-body-secondary">¿Ya tienes cuenta?</span>
             <a href="app/vista/login.php" class="small text-decoration-none fw-semibold">Ingresar</a>

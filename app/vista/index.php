@@ -9,15 +9,18 @@ require_once __DIR__ . '/../../config/conexion.php';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
   <title>Fluxario — Software de inventario para mipymes</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/fluxario-theme.css" rel="stylesheet">
+  
 </head>
 <body class="bg-body">
 
 <header class="navbar navbar-expand-lg bg-body border-bottom sticky-top">
   <div class="container">
     <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
-      <svg width="24" height="24" viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#122437"/><path d="M6 18V9l7-3.5L20 9v9l-7 3.5-7-3.5Z" stroke="#E3A33D" stroke-width="1.6" fill="none"/><path d="M6 9l7 3.5L20 9M13 12.5V20" stroke="#E3A33D" stroke-width="1.6"/></svg>
+      <img src="img/logo-fluxario.png" alt="FLUXARIO" class="flx-logo-img">
       <span>Fluxario</span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav" aria-controls="landingNav" aria-expanded="false" aria-label="Alternar navegación">
@@ -30,8 +33,8 @@ require_once __DIR__ . '/../../config/conexion.php';
         <li class="nav-item"><a class="nav-link" href="#casos-de-uso">Casos de uso</a></li>
       </ul>
       <div class="d-flex gap-2">
-        <a href="login.php" class="btn btn-outline-secondary">Ingresar</a>
-        <a href="registro.php" class="btn btn-primary">Registrar</a>
+        <a href="app/vista/login.php" class="btn btn-outline-secondary">Ingresar</a>
+        <a href="app/vista/registro.php" class="btn btn-primary">Registrar</a>
       </div>
 
     </div>
@@ -48,7 +51,7 @@ require_once __DIR__ . '/../../config/conexion.php';
           <h1 class="display-5 fw-bold mb-3">El inventario de tu negocio, en un solo lugar</h1>
           <p class="lead text-body-secondary mb-4">Fluxario reúne productos, compras, ventas y reportes en una sola plataforma pensada para mipymes de Bogotá.</p>
           <div class="d-flex flex-wrap gap-2">
-            <button class="btn btn-primary btn-lg" data-open-login>Prueba gratis</button>
+            <button class="btn btn-primary btn-lg" onclick="window.location.href='app/vista/login.php'">Prueba gratis</button>
             <a href="#modulos" class="btn btn-outline-secondary btn-lg">Ver módulos</a>
           </div>
         </div>
@@ -83,15 +86,15 @@ require_once __DIR__ . '/../../config/conexion.php';
               </div>
               <ul class="list-group list-group-flush">
                 <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                  <span>Filamento PLA 1kg</span>
+                  <span>Lubricante Sen intimo</span>
                   <span class="badge text-bg-success rounded-pill">42 uds.</span>
                 </li>
                 <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                  <span>Tornillería M4</span>
+                  <span>Preservativos</span>
                   <span class="badge text-bg-warning rounded-pill">6 uds.</span>
                 </li>
                 <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                  <span>Kit de empaque</span>
+                  <span>Lenceria</span>
                   <span class="badge text-bg-success rounded-pill">118 uds.</span>
                 </li>
               </ul>
@@ -261,7 +264,7 @@ require_once __DIR__ . '/../../config/conexion.php';
     <div class="container py-2">
       <h2 class="fw-bold mb-2">Empieza a controlar tu inventario hoy</h2>
       <p class="text-white-50 mb-4">Sin hojas de cálculo, sin sorpresas de stock.</p>
-      <button class="btn btn-warning btn-lg fw-semibold" data-open-login>Probar Fluxario</button>
+      <button class="btn btn-warning btn-lg fw-semibold" onclick="window.location.href='app/vista/login.php'">Probar Fluxario</button>
     </div>
   </section>
 </main>
@@ -291,8 +294,8 @@ require_once __DIR__ . '/../../config/conexion.php';
       <div class="col-md-2">
         <h4 class="h6 fw-bold">Cuenta</h4>
         <ul class="list-unstyled d-grid gap-1 small">
-          <li><a href="#" class="link-secondary text-decoration-none" data-open-login>Ingresar</a></li>
-          <li><a href="#" class="link-secondary text-decoration-none" data-open-login>Registrar</a></li>
+          <li><a href="#" class="link-secondary text-decoration-none" onclick="window.location.href='app/vista/login.php'">Ingresar</a></li>
+          <li><a href="#" class="link-secondary text-decoration-none" onclick="window.location.href='app/vista/login.php'">Registrar</a></li>
         </ul>
       </div>
     </div>
